@@ -88,3 +88,13 @@ Wenn eine Aussage auch standardphysikalisch gilt, kennzeichne das ebenfalls ausd
 2. saubere Dokumentation
 3. prüfbare Beispiele
 4. erst danach Anschluss an Standardphysik / Standardmathematik
+
+# Themenablage und Agentenkontinuität
+
+- Neue fachliche Untersuchungen zunächst in `TOPICS/` ablegen: eine Markdown-Datei je Thema, keine vorschnelle Unterordnerhierarchie.
+- Vor einer Fortsetzung `TOPICS/AGENT_NOTES.md` und die relevanten Themendateien lesen.
+- In den Themendateien Definitionen, Herleitungen, Invarianten, Arbeitsmodelle und offene Fragen unterscheiden. Kleine überprüfbare Schritte dokumentieren.
+- `TOPICS/AGENT_NOTES.md` enthält den konsolidierten Arbeitsstand, offene Anschlüsse und eine knappe datierte History. Bei substanziellen Änderungen aktualisieren, Wiederholungen konsolidieren; Git erhält ältere Fassungen.
+- Fachliche Erkenntnisse gehören in die Themendateien, nicht ausschließlich in Agenten-Notizen.
+- Das Repository ist öffentlich. Keine persönlichen Gesprächsinhalte, Zugangsdaten oder sonstige vertrauliche Informationen in Agenten-Notizen übernehmen.
+- Bestehende physikalische Dokumente erhalten; Umstrukturierung erst bei Bedarf und nach Abstimmung.
