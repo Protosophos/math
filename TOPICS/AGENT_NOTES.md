@@ -10,9 +10,13 @@
 - Offene Vermutungen nicht als bewiesen ausgeben. Bei 0 und ∞ Definitionsbereiche und Grenzwerte explizit unterscheiden.
 - Repository ist öffentlich: nur projektbezogene fachliche Notizen, keine privaten Gesprächsdaten oder Geheimnisse.
 
+- Darstellungsstandard: sämtliche Formeln in GitHub-LaTeX; klare Strukturtafeln, kurze Erläuterungen, zentrale Identitäten abgesetzt.
+
 ## History
 
 - 2026-12-13: Themenablage begonnen, Operatoren als erste Arbeitsfassung dokumentiert. Nutzer möchte die Datei prüfen, bevor weitere Themen angelegt werden.
+
+- 2026-12-13: Operatorendatei typografisch und strukturell gestrafft; Darstellungsstandard in AGENTS.md verankert.
 
 ## Nächster Anschluss
 
