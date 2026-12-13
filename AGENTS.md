@@ -98,3 +98,8 @@ Wenn eine Aussage auch standardphysikalisch gilt, kennzeichne das ebenfalls ausd
 - Fachliche Erkenntnisse gehören in die Themendateien, nicht ausschließlich in Agenten-Notizen.
 - Das Repository ist öffentlich. Keine persönlichen Gesprächsinhalte, Zugangsdaten oder sonstige vertrauliche Informationen in Agenten-Notizen übernehmen.
 - Bestehende physikalische Dokumente erhalten; Umstrukturierung erst bei Bedarf und nach Abstimmung.
+
+# Mathematischer Formelsatz
+
+- Alle mathematischen Ausdrücke in neuen oder überarbeiteten Themendateien als GitHub-kompatibles LaTeX setzen: `$...$` im Text und in Tabellen, `$$...$$` für abgesetzte Gleichungen.
+- Keine Formeln als bloßen Text oder Code formatieren. Zentrale Identitäten hervorheben, verwandte Gleichungen gruppieren, Erklärungen straffen und Definitionsbereiche erhalten.
