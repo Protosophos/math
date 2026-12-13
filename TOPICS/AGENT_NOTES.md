@@ -18,6 +18,8 @@
 
 - 2026-12-13: Operatorendatei typografisch und strukturell gestrafft; Darstellungsstandard in AGENTS.md verankert.
 
+- 2026-12-13: Nutzer meldete GitHub-Renderfehler bei operatorname und optionalem Zeilenabstand; beide im Quelltext korrigiert, Kompatibilitätsregel ergänzt. Browserprüfung noch offen.
+
 ## Nächster Anschluss
 
 Rückmeldung zur Operatorendatei abwarten. Bei späteren Sitzungen diese Notizen und die relevanten Themen lesen, neue Erkenntnisse in die Themen übernehmen und den konsolidierten Stand aktualisieren. History knapp halten; Git bewahrt ältere Fassungen.
