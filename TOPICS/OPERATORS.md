@@ -1,122 +1,277 @@
-# Operatoren – strukturelle Untersuchung
+# Operatoren
 
-Stand: 2026-12-13 · Arbeitsfassung
+*Strukturelle Untersuchung · Arbeitsfassung · 2026-12-13*
 
-## 1. Fragestellung
+**Leitfrage:** Wie entstehen Operationen auseinander, und welche Strukturen bleiben bei ihrer Transformation erhalten?
 
-Nicht Rechenverfahren, sondern die innere Architektur der Operationen untersuchen: Was wird wiederholt, was bleibt invariant, welche Elemente sind neutral, welche Transformationen verbinden Operationen? Kleine überprüfbare Schritte sollen ein Gesamtbild ergeben.
+## 1. Successor und Zählen
 
-Status: **Identität** = formal hergeleitet; **Arbeitsmodell** = gewählte Perspektive; **offen** = noch nicht geklärt. Bekannte Identitäten werden nicht als neue mathematische Entdeckungen ausgegeben.
+Die Nachfolgerabbildung auf den natürlichen Zahlen einschließlich Null:
 
-## 2. Successor und Zählen
+$$
+S(n)=n+1
+$$
 
-Auf den natürlichen Zahlen einschließlich Null sei S(n)=n+1. Null ist der Ausgangspunkt, S die Nachfolgerabbildung. Zählen ist wiederholte Anwendung von S. S^n bezeichnet hier n-fache Verkettung, nicht numerische Potenzierung.
+Zählen ist wiederholte Anwendung des Successors:
 
-$$S^0(a)=a,\qquad S^n(a)=a+n.$$
+$$
+0\xrightarrow{S}1\xrightarrow{S}2\xrightarrow{S}3\xrightarrow{S}\cdots
+$$
 
-Die Identität ist die nullfache Anwendung. Der Vorgänger ist auf positiven natürlichen Zahlen definiert; auf den ganzen Zahlen ist er die Umkehrabbildung von S. S hat keinen Fixpunkt auf den ganzen Zahlen.
+$$
+S^{\circ 0}=\operatorname{id},\qquad S^{\circ n}(a)=a+n
+$$
 
-## 3. Wiederholung als Erzeugungsprinzip
+Die hochgestellte Iterationszahl bezeichnet Verkettung, keine numerische Potenz. Auf den ganzen Zahlen besitzt der Successor eine Umkehrabbildung, aber keinen Fixpunkt.
 
-Für natürliche Wiederholungszahlen:
+## 2. Operatorhierarchie
 
-| Operation | Rekursion | Startwert |
+Jede Stufe entsteht durch Wiederholung einer Abbildung der vorherigen Stufe. Für positive Basen und natürliche Wiederholungszahlen einschließlich Null:
+
+| Stufe | Rekursion | Startwert |
 |---|---|---|
-| Addition | a+(n+1)=S(a+n) | a+0=a |
-| Multiplikation | a(n+1)=an+a | a·0=0 |
-| Potenzierung | a^(n+1)=a^n·a | a^0=1 (a>0) |
-| Tetration | T_(n+1)=a^(T_n) | T_0=1 (a>0) |
+| Addition | $a+(n+1)=S(a+n)$ | $a+0=a$ |
+| Multiplikation | $a(n+1)=an+a$ | $a\cdot0=0$ |
+| Potenzierung | $a^{n+1}=a^n\cdot a$ | $a^0=1$ |
+| Tetration | $T_{n+1}(a)=a^{T_n(a)}$ | $T_0(a)=1$ |
 
-Jede Stufe wiederholt eine Abbildung der vorherigen Stufe. Die Reihenfolge ist bei Potenztürmen wesentlich. Erweiterungen auf nichtganzzahlige Wiederholungszahlen sind eigene Probleme.
+### Selbstverknüpfung
 
-Selbstverknüpfungen: a+a=2a, a·a=a², a^a=T_2(a). Bei a=2 fallen Addition, Multiplikation, Potenzierung und Tetration der Höhe 2 im Wert 4 zusammen. Das ist eine Identität, keine Gleichheit der Operationen.
+$$
+\begin{aligned}
+a+a&=2a\\
+a\cdot a&=a^2\\
+a^a&=T_2(a)
+\end{aligned}
+$$
 
-## 4. Reihen- und Paralleloperationen
+**Ausgezeichnete Stelle:**
 
-Für positive reelle a,b:
+$$
+2+2=2\cdot2=2^2=T_2(2)=4
+$$
 
-$$P(a,b)=\frac{1}{1/a+1/b}=\frac{ab}{a+b}.$$
+Gleiche Ergebnisse bedeuten nicht gleiche Operationen. Potenztürme sind rechtsassoziiert; nichtganzzahlige Iteration bleibt ein eigenes Forschungsproblem.
 
-Die Paralleldifferenz ist
+## 3. Reihen- und Paralleloperationen
 
-$$D(a,b)=\frac{1}{1/a-1/b}=\frac{ab}{b-a}.$$
+Für positive reelle Operanden:
 
-D ist für a≠b definiert, kann negativ werden und bleibt daher nicht stets im positiven Zahlenraum. Auf der Diagonalen ist D nicht definiert; einseitige Grenzwerte haben unterschiedliche Vorzeichen.
+$$
+\begin{aligned}
+P(a,b)&=\frac{1}{\frac1a+\frac1b}=\frac{ab}{a+b}\\[6pt]
+D(a,b)&=\frac{1}{\frac1a-\frac1b}=\frac{ab}{b-a}
+\end{aligned}
+$$
 
-| Verknüpfung | Selbstverknüpfung | Neutral (wo definiert) |
+| Operation | Verknüpfung | Selbstverknüpfung | Neutral |
+|---|---|---|---|
+| Reihensumme | $a+b$ | $2a$ | $0$ |
+| Reihendifferenz | $a-b$ | $0$ | $0$ (rechts) |
+| Multiplikation | $ab$ | $a^2$ | $1$ |
+| Division | $\frac ab$ | $1$ | $1$ (rechts) |
+| Parallelsumme | $P(a,b)$ | $\frac a2$ | $\infty$ |
+| Paralleldifferenz | $D(a,b)$ | undefiniert | $\infty$ (rechts) |
+
+Null und Unendlich sind hier gegebenenfalls Randwerte der erweiterten positiven Zahlengeraden. Die Paralleldifferenz kann negativ werden und ist bei gleichen Operanden undefiniert; ihre einseitigen Grenzwerte haben verschiedene Vorzeichen.
+
+Addition, Multiplikation und Parallelsumme sind kommutativ und assoziativ; die drei zugehörigen Differenz- bzw. Divisionsoperationen im Allgemeinen nicht.
+
+### Wiederholung gleicher Elemente
+
+$$
+\begin{aligned}
+\underbrace{a+\cdots+a}_{n}&=na\\
+\underbrace{a\parallel\cdots\parallel a}_{n}&=\frac an
+\end{aligned}
+\qquad(n\geq1)
+$$
+
+## 4. Dualität und Invarianten
+
+### Die Kehrwertabbildung
+
+$$
+R(a)=\frac1a,\qquad R\circ R=\operatorname{id}
+$$
+
+$$
+0\longleftrightarrow\infty,\qquad R(1)=1
+$$
+
+Null und Unendlich werden in der erweiterten positiven Zahlengeraden vertauscht. Eins ist der einzige positive Fixpunkt; im reellen bzw. komplexen Bereich ohne Null kommt minus Eins hinzu.
+
+| Operation | Neutral | Absorbierend |
 |---|---|---|
-| Addition | 2a | 0 |
-| Subtraktion | 0 | 0 rechts |
-| Multiplikation | a² | 1 |
-| Division | 1 | 1 rechts |
-| Parallelsumme | a/2 | ∞ (Erweiterung) |
-| Paralleldifferenz | undefiniert | ∞ rechts (Erweiterung) |
+| Addition | $0$ | $\infty$ |
+| Multiplikation | $1$ | $0$ |
+| Parallelsumme | $\infty$ | $0$ |
 
-Addition und Parallelsumme sind kommutativ und assoziativ. Auf [0,∞] lassen sie sich stetig mit vertauschten neutralen und absorbierenden Elementen erweitern: Addition neutral 0, absorbierend ∞; Parallelsumme neutral ∞, absorbierend 0. Bei Multiplikation bleibt 0·∞ unbestimmt. Subtraktion und Division sind im Allgemeinen weder kommutativ noch assoziativ.
+Das Produkt aus Null und Unendlich bleibt unbestimmt.
 
-n gleiche positive Elemente in Reihe ergeben na, parallel a/n (n≥1).
+### Dualität
 
-## 5. Dualität und Invarianten
+$$
+\begin{aligned}
+R(a+b)&=P(R(a),R(b))\\
+R(ab)&=R(a)R(b)\\
+R(a-b)&=D(R(a),R(b))
+\end{aligned}
+$$
 
-Die Kehrwertabbildung R(a)=1/a ist auf positiven Zahlen eine Involution: R∘R=id. Sie vertauscht in der Erweiterung 0 und ∞; ihr positiver Fixpunkt ist 1, auf den reellen bzw. komplexen Zahlen ohne Null zusätzlich −1.
+Die letzte Gleichung gilt bei verschiedenen positiven Operanden, mit Kehrwerten auch negativer Ergebnisse.
 
-$$R(a+b)=P(R(a),R(b)),\qquad R(ab)=R(a)R(b).$$
+### Produktinvariante
 
-Auch die Differenzen werden durch R ineinander überführt, wo beide Seiten definiert sind. Die Paralleldifferenz hebt die Parallelsumme auf: D(P(a,b),b)=a für positive a,b.
+$$
+\boxed{(a+b)\,P(a,b)=ab}
+$$
 
-Zentrale Produktidentitäten:
+$$
+(a,b)\longmapsto\left(a+b,\frac{ab}{a+b}\right)
+$$
 
-$$(a+b)P(a,b)=ab,$$
+Das Produkt bleibt erhalten, ebenso die Summe der Logarithmen. Die Transformation unterscheidet die Reihenfolge der Operanden nicht.
 
-$$(a-b)D(a,b)=-ab\quad(a\ne b).$$
+$$
+\ln(a+b)+\ln P(a,b)=\ln a+\ln b
+$$
 
-Die erste Identität erhält das Produkt beim Übergang vom Paar (a,b) zum Paar (a+b,P(a,b)). Für positive Zahlen bleibt daher auch die Summe der Logarithmen erhalten. Die Transformation ist nicht injektiv auf geordneten Paaren, weil sie a und b nicht unterscheidet.
+Weitere Beziehungen:
 
-Multiplikation mit c>0 verteilt sich über beide Summen:
+$$
+\begin{aligned}
+(a-b)D(a,b)&=-ab &&(a\ne b)\\
+D(P(a,b),b)&=a\\
+c(a+b)&=ca+cb\\
+cP(a,b)&=P(ca,cb) &&(c>0)
+\end{aligned}
+$$
 
-$$c(a+b)=ca+cb,\qquad cP(a,b)=P(ca,cb).$$
+### Verbindung zu Mittelwerten
 
-Die Parallelsumme ist die Hälfte des harmonischen Mittels. Für arithmetisches Mittel A, harmonisches Mittel H und geometrisches Mittel G gilt AH=G²=ab.
+$$
+A=\frac{a+b}{2},\qquad H=2P(a,b),\qquad G=\sqrt{ab}
+$$
 
-## 6. Geometrie der Operatorflächen
+$$
+\boxed{AH=G^2=ab}
+$$
 
-Arbeitsmodell: jede binäre Operation als Fläche z=F(x,y). Schnittkurven markieren gleiche Ergebnisse, nicht automatisch Fixpunkte. Für Addition, Subtraktion und Multiplikation ergeben sich in der xy-Ebene:
+## 5. Operatorflächen
 
-- Addition = Subtraktion: y=0.
-- Addition = Multiplikation: y=x/(x−1), x≠1.
-- Subtraktion = Multiplikation: y=x/(x+1), x≠−1.
+Arbeitsmodell: Eine binäre Operation erzeugt eine Fläche.
 
-Der Diagonalschnitt x=y liefert 2x, 0, x², 1 (x≠0), x^x (x>0), x/2 (x>0). Die Paralleldifferenz ist dort undefiniert. Bei (2,2,4) treffen Addition, Multiplikation und Potenzierung zusammen.
+$$
+z=F(x,y)
+$$
 
-Offen: Welche Ordnungsgebiete und Flächenabstände sind strukturell ausgezeichnet? Ein optisch auffälliger Schnitt allein begründet keine besondere Konstante.
+Schnittkurven verschiedener Operatorflächen:
 
-## 7. Verkettung und Fixpunkte
+| Gleichheit | Schnittkurve in der Grundebene |
+|---|---|
+| $x+y=x-y$ | $y=0$ |
+| $x+y=xy$ | $y=\frac{x}{x-1},\quad x\ne1$ |
+| $x-y=xy$ | $y=\frac{x}{x+1},\quad x\ne-1$ |
 
-Für Selbstabbildungen f,g eines gemeinsamen Bereichs gilt: Wenn f(p)=g(p)=p, dann fixieren auch f∘g und g∘f den Punkt p. Die Identität ist neutral für Verkettung. Die Selbstabbildungen, die p fixieren, bilden ein Monoid; die bijektiven darunter eine Gruppe. Bei differenzierbaren reellen Funktionen gilt am gemeinsamen Fixpunkt (f∘g)'(p)=f'(p)g'(p).
+### Diagonalschnitt
 
-Beispiel: f(x)=x²−3, g(x)=2x−p mit p=(1+√13)/2. Beide und beide Verkettungen fixieren p. Allgemein ist Verkettung nicht kommutativ.
+$$
+x=y
+$$
 
-## 8. Richtungen und quadratische Formen
+| Operator | Schnittfunktion |
+|---|---|
+| Addition | $z=2x$ |
+| Subtraktion | $z=0$ |
+| Multiplikation | $z=x^2$ |
+| Division | $z=1,\quad x\ne0$ |
+| Potenzierung | $z=x^x,\quad x>0$ |
+| Parallelsumme | $z=\frac x2,\quad x>0$ |
+| Paralleldifferenz | undefiniert |
 
-Für zwei Vektoren mit Beträgen a,b und Winkel θ gilt
+Gemeinsamer Punkt von Addition, Multiplikation und Potenzierung:
 
-$$\|u+v\|^2=a^2+b^2+2ab\cos\theta.$$
+$$
+(x,y,z)=(2,2,4)
+$$
 
-Gleichrichtung ergibt a+b, Orthogonalität ergibt √(a²+b²), Gegenrichtung ergibt |a−b|. Reelle Zahlen allein haben keine zwei unabhängigen Richtungen.
+Schnittpunkte gleicher Ergebnisse sind nicht automatisch Fixpunkte. Auffällige Flächen oder Schnittkurven müssen gesondert geprüft werden.
 
-Die Parallelsumme ist kein Skalarprodukt. Eine echte Verbindung zu quadratischen Formen ist für a,b>0:
+## 6. Verkettung und Fixpunkte
 
-$$P(a,b)=\min_{s+t=1}(as^2+bt^2).$$
+Ein Fixpunkt liegt auf der Identitätsgeraden.
 
-Einsetzen von t=1−s und Ableiten liefert s=b/(a+b), t=a/(a+b). Das Minimum ist ab/(a+b).
+$$
+f(p)=p,\qquad y=x
+$$
 
-## 9. Offene Arbeitsschritte
+Gemeinsame Fixpunkte bleiben bei Verkettung erhalten:
+
+$$
+f(p)=g(p)=p
+\quad\Longrightarrow\quad
+(f\circ g)(p)=(g\circ f)(p)=p
+$$
+
+Bei differenzierbaren Funktionen:
+
+$$
+(f\circ g)'(p)=f'(p)g'(p)
+$$
+
+Beispiel:
+
+$$
+p=\frac{1+\sqrt{13}}2,\qquad
+f(x)=x^2-3,\qquad g(x)=2x-p
+$$
+
+Beide Funktionen und ihre beiden Verkettungen fixieren diesen Punkt. Die Verkettungen sind im Allgemeinen verschieden. Selbstabbildungen eines gemeinsamen Bereichs, die einen Punkt fixieren, bilden ein Monoid; die bijektiven darunter eine Gruppe.
+
+## 7. Richtungen und Orthogonalität
+
+Für zwei Vektoren mit Beträgen und eingeschlossenem Winkel:
+
+$$
+\begin{aligned}
+a&=\|\mathbf u\|,\qquad b=\|\mathbf v\|\\
+\mathbf u\cdot\mathbf v&=ab\cos\theta\\
+\|\mathbf u+\mathbf v\|^2&=a^2+b^2+2ab\cos\theta
+\end{aligned}
+$$
+
+| Richtung | Winkel | Betrag der Summe |
+|---|---|---|
+| Gleichgerichtet | $0$ | $a+b$ |
+| Orthogonal | $\frac{\pi}{2}$ | $\sqrt{a^2+b^2}$ |
+| Gegenläufig | $\pi$ | $\lvert a-b\rvert$ |
+
+Reelle Zahlen allein besitzen keine unabhängigen orthogonalen Richtungen.
+
+### Parallelsumme als quadratisches Minimum
+
+Die Parallelsumme ist kein Skalarprodukt. Für positive Operanden besteht jedoch folgende Verbindung zu quadratischen Formen:
+
+$$
+\boxed{P(a,b)=\min_{s+t=1}(as^2+bt^2)}
+$$
+
+Das Minimum wird erreicht bei
+
+$$
+s=\frac b{a+b},\qquad t=\frac a{a+b}.
+$$
+
+## 8. Offene Untersuchungen
 
 - Wiederholung, Umkehrung und Selbstverknüpfung systematisch unterscheiden.
-- Reihen- und Paralleloperationen nach Definitionsbereichen, Neutralität und Dualität klassifizieren.
-- Operatorflächen paarweise untersuchen und Ordnungsgebiete bestimmen.
-- Prüfen, welche Invarianten bei wiederholter Transformation von Zahlenpaaren erhalten bleiben.
-- Orthogonale Addition und Parallelverknüpfung nicht aufgrund sprachlicher Ähnlichkeit gleichsetzen.
-- Potenzterme und kontinuierliche Iteration später als eigenes Thema ausarbeiten.
+- Operatoren nach Definitionsbereich, Neutralität und Dualität ordnen.
+- Ordnungsgebiete und Abstände zwischen Operatorflächen untersuchen.
+- Produktinvarianten bei wiederholter Transformation von Zahlenpaaren prüfen.
+- Orthogonale Addition und Parallelverknüpfung strukturell vergleichen.
+- Potenzterme und kontinuierliche Iteration später separat ausarbeiten.
 
-Anschluss an Altbestand: [Operator-Matrix](../OPERATOR_MATRIX.md) behandelt Differential- und Integraloperatoren in einem physikalischen Arbeitsmodell, nicht dieselbe Art binärer Verknüpfung.
+Die Gleichungen oben sind bekannte oder direkt überprüfbare Identitäten; die strukturelle Zusammenstellung ist unser Arbeitsmodell. Offene Fragen sind keine bewiesenen Aussagen.
+
+Verwandtes Thema: [Physikalische Operator-Matrix](../OPERATOR_MATRIX.md) – Differential- und Integraloperatoren statt binärer Rechenoperationen.
