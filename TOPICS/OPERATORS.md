@@ -19,7 +19,7 @@ $$
 $$
 
 $$
-S^{\circ 0}=\operatorname{id},\qquad S^{\circ n}(a)=a+n
+S^{\circ 0}=\mathrm{id},\qquad S^{\circ n}(a)=a+n
 $$
 
 Die hochgestellte Iterationszahl bezeichnet Verkettung, keine numerische Potenz. Auf den ganzen Zahlen besitzt der Successor eine Umkehrabbildung, aber keinen Fixpunkt.
@@ -59,7 +59,7 @@ Für positive reelle Operanden:
 
 $$
 \begin{aligned}
-P(a,b)&=\frac{1}{\frac1a+\frac1b}=\frac{ab}{a+b}\\[6pt]
+P(a,b)&=\frac{1}{\frac1a+\frac1b}=\frac{ab}{a+b}\\
 D(a,b)&=\frac{1}{\frac1a-\frac1b}=\frac{ab}{b-a}
 \end{aligned}
 $$
@@ -92,7 +92,7 @@ $$
 ### Die Kehrwertabbildung
 
 $$
-R(a)=\frac1a,\qquad R\circ R=\operatorname{id}
+R(a)=\frac1a,\qquad R\circ R=\mathrm{id}
 $$
 
 $$
