@@ -103,3 +103,5 @@ Wenn eine Aussage auch standardphysikalisch gilt, kennzeichne das ebenfalls ausd
 
 - Alle mathematischen Ausdrücke in neuen oder überarbeiteten Themendateien als GitHub-kompatibles LaTeX setzen: `$...$` im Text und in Tabellen, `$$...$$` für abgesetzte Gleichungen.
 - Keine Formeln als bloßen Text oder Code formatieren. Zentrale Identitäten hervorheben, verwandte Gleichungen gruppieren, Erklärungen straffen und Definitionsbereiche erhalten.
+
+- GitHub-Formelsatz konservativ halten: `\operatorname` vermeiden, stattdessen `\mathrm` verwenden; keine optionalen Abstandsargumente wie `\\[6pt]` in Gleichungszeilen. Nach Änderungen Formeln auf problematische Makros und Escape-Sequenzen prüfen; Browserdarstellung nur als geprüft bezeichnen, wenn tatsächlich kontrolliert.
