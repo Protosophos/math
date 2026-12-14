@@ -176,3 +176,12 @@ Dimensionsbehaftete Größen wie die Lichtgeschwindigkeit besitzen dagegen Zahle
 - Numerische Ähnlichkeiten nur mit exakter Herleitung als Identitäten anerkennen.
 
 Verwandt: [p-Normen](P_NORMS.md), [Potenzterme](POWERS.md), [Zahlensysteme](NUMBER_SYSTEMS.md).
+
+## 10. Pi als Fläche und Gesamtwinkel (2026-12-14)
+
+$$
+\int_{\mathbb R}e^{-x^2}\,dx=\sqrt\pi,\qquad
+\int_{\mathbb R}\frac{dx}{1+x^2}=\pi
+$$
+
+Die erste Fläche ist die Seitenlänge des flächengleichen Quadrats zum Einheitskreis. Das Doppelte der zweiten Fläche ist der Gesamtwinkel der rationalen Kreisparametrisierung. Die rationale Familie $(1+x^2/n)^{-n}$ verbindet beide Glockenkurven im Grenzwert. Herleitungen und Gamma-Flächenformel: [Analysis](ANALYSIS.md), [Rationale Trigonometrie](RATIONAL_TRIGONOMETRY.md).
