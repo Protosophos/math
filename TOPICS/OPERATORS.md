@@ -275,3 +275,11 @@ $$
 Die Gleichungen oben sind bekannte oder direkt überprüfbare Identitäten; die strukturelle Zusammenstellung ist unser Arbeitsmodell. Offene Fragen sind keine bewiesenen Aussagen.
 
 Verwandtes Thema: [Physikalische Operator-Matrix](../OPERATOR_MATRIX.md) – Differential- und Integraloperatoren statt binärer Rechenoperationen.
+
+## 9. Neue strukturelle Anschlüsse (2026-12-14)
+
+Die Spiegelung $Tf(x)=f(-x)$ ist eine Involution. Ihre Eigenräume erlauben eine binäre Symmetrieinformation, deren Multiplikationsregel XOR entspricht. Die Ableitung vertauscht die beiden Paritätsklassen. Siehe [Symmetrien und Gruppen](SYMMETRY_GROUPS.md).
+
+Faltung, Korrelation, Skalarprodukt und Integraloperatoren erweitern die Untersuchung von binären Zahlenoperationen auf Funktionen. Fourier übersetzt Faltung in Multiplikation und umgekehrt (mit Normierungsfaktor). Siehe [Analysis](ANALYSIS.md).
+
+Die rationale Winkelverknüpfung $a\oplus b=(a+b)/(1-ab)$ ist ein weiteres Beispiel einer Gruppenoperation, die aus einem Koordinatenwechsel entsteht. Siehe [Rationale Trigonometrie](RATIONAL_TRIGONOMETRY.md).
