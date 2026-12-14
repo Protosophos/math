@@ -274,3 +274,31 @@ Die Differenzstruktur ist von der geschlossenen Summenstruktur der Einheitsfigur
 Die Formeln zur Norm, Fläche und Spiegelung sind bekannte oder direkt herleitbare Beziehungen. Die gemeinsame strukturelle Betrachtung ist unser Arbeitsmodell; numerische Ähnlichkeiten bleiben ausdrücklich Beobachtungen.
 
 Verwandtes Thema: [Operatoren](OPERATORS.md), insbesondere Richtungen, Orthogonalität und quadratische Formen.
+
+## 9. Vorzeichen, Skalierung und offene Kurven (2026-12-14)
+
+$$
+|x|^p+B|y|^p=1,\qquad p>0
+$$
+
+Für $B>0$ entsteht eine geschlossene Figur, für $B=0$ die beiden Geraden $x=\pm1$, für $B<0$ eine offene Figur. Die Achsenpunkte $(\pm1,0)$ bleiben fest. Die vertikale Skalierung gegenüber $|B|=1$ ist $|B|^{-1/p}$.
+
+Für $B=-1$ und $x>1$ gilt
+
+$$
+y=(x^p-1)^{1/p},\qquad y''=(1-p)x^{p-2}(x^p-1)^{1/p-2}
+$$
+
+Die Krümmungsrichtung wechselt bei $p=1$. Für $p>1$ geht der Abstand zur Diagonalen gegen Null, für $p<1$ wächst er sublinear; die Steigung strebt jeweils gegen Eins. Bei $p=1/2$ gilt $y=x-2\sqrt x+1$. Für festes $x>1$ und $p\to\infty$ gilt $y\to x$; im Kurvengrenzwert kommt bei $x=1$ das vertikale Segment bis $y=1$ hinzu.
+
+Die Grenzwerte der Skalierung für $p\to\infty$ und $|B|\to\infty$ vertauschen nicht: erst $p\to\infty$ liefert Eins, erst $|B|\to\infty$ liefert Null. Bei $B=-1$ vertauscht ein Wechsel der rechten Seite von Eins zu minus Eins die Koordinatenrollen (auch als Vierteldrehung darstellbar). Bei positivem $B$ ist die negative rechte Seite unmöglich.
+
+Negative Exponenten erfordern ausgeschlossene Nullkoordinaten. Die Kehrwertabbildung $(x,y)\mapsto(1/x,1/y)$ überführt negative in positive Exponenten. Ohne Beträge unterscheiden sich gerade und ungerade ganzzahlige Exponenten. Beispiel:
+
+$$
+\frac1x+\frac1y=1\quad\Longrightarrow\quad y=1+\frac1{x-1}
+$$
+
+Dies ist keine Norm. Hölder-Dualität $1/p+1/q=1$ für $p\ge1$ ist von der Diagonalspiegelung zu unterscheiden. Sie vertauscht Eins und Unendlich und fixiert Zwei.
+
+Siehe [Zahlensysteme](NUMBER_SYSTEMS.md) für quadratische Formen und [Analysis](ANALYSIS.md) für Gamma-Integrale.
