@@ -10,20 +10,20 @@ Ein Richtungsklassifikator kann eine hohe Trefferzahl besitzen und dennoch einen
 
 Erst nach positiver unabhängiger Prognosevalidierung eine klar definierte, rein simulierte Entscheidungsregel untersuchen. Modell und Regel werden vor dem Simulations-Test fixiert. „Keine Aktion“ bleibt zulässig und gehört zur Ergebnisstatistik.
 
-Für eine hypothetische Position mit vorzeichenbehafteter Menge $Q$, Ein- und Ausführungspreisen $P_{\mathrm{in}},P_{\mathrm{out}}$ im linearen Basis-/Quote-Modell:
+Für eine hypothetische Position mit vorzeichenbehafteter Menge $`Q`$, Ein- und Ausführungspreisen $`P_{\mathrm{in}},P_{\mathrm{out}}`$ im linearen Basis-/Quote-Modell:
 
-$$
+```math
 \mathrm{PnL}_{\mathrm{net}}=
 Q(P_{\mathrm{out}}-P_{\mathrm{in}})-F-C_{\mathrm{extra}}
-$$
+```
 
-$F$ sind explizite Gebühren; $C_{\mathrm{extra}}$ weitere nicht bereits in Ausführungspreisen enthaltene Kosten (z. B. Funding mit korrektem Vorzeichen, Finanzierung). Spread und Slippage sind bei tatsächlicher/simulierter Bid-/Ask-Ausführung bereits in den Preisen erfasst; nicht doppelt abziehen. Inverse Kontrakte benötigen eine eigene korrekte Abrechnungsfunktion.
+$`F`$ sind explizite Gebühren; $`C_{\mathrm{extra}}`$ weitere nicht bereits in Ausführungspreisen enthaltene Kosten (z. B. Funding mit korrektem Vorzeichen, Finanzierung). Spread und Slippage sind bei tatsächlicher/simulierter Bid-/Ask-Ausführung bereits in den Preisen erfasst; nicht doppelt abziehen. Inverse Kontrakte benötigen eine eigene korrekte Abrechnungsfunktion.
 
 Symbolische Erwartungswertzerlegung, keine behaupteten Parameter:
 
-$$
-\mathrm E[\mathrm{PnL}_{\mathrm{net}}]=\sum_jP(Y=j)\mathrm E[\mathrm{PnL}_{\mathrm{net}}\mid Y=j]
-$$
+```math
+\mathrm E[\mathrm{PnL}_{\mathrm{net}}]=\sum_{j}P(Y=j)\mathrm E[\mathrm{PnL}_{\mathrm{net}}\mid Y=j]
+```
 
 Klassen UP/DOWN/NONE umfassen den kompletten Horizont, und Kosten können auch bei NONE entstehen. Zensierung und nicht ausführbare Ereignisse werden gesondert behandelt. Keine Auswahl ausschließlich profitabler oder gefüllter hypothetischer Positionen.
 

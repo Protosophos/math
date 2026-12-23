@@ -101,7 +101,9 @@ Wenn eine Aussage auch standardphysikalisch gilt, kennzeichne das ebenfalls ausd
 
 # Mathematischer Formelsatz
 
-- Alle mathematischen Ausdrücke in neuen oder überarbeiteten Themendateien als GitHub-kompatibles LaTeX setzen: `$...$` im Text und in Tabellen, `$$...$$` für abgesetzte Gleichungen.
+- Alle mathematischen Ausdrücke in neuen oder überarbeiteten Themendateien als GitHub-kompatibles LaTeX setzen. Im Text und in Tabellen bevorzugt die von GitHub unterstützte geschützte Inline-Syntax (Dollarzeichen + Backtick, Formel, Backtick + Dollarzeichen); für abgesetzte Gleichungen bevorzugt einen gefenceten `math`-Block. Diese Varianten vermeiden Konflikte mit Markdown-Auszeichnungen. Die einfachen Dollar-Delimiter bleiben bei bereits geprüften Formeln zulässig.
+- Jeden Index und Exponenten in geschweifte Klammern setzen, auch einzelne Zeichen oder einzelne Makros (z. B. `T_{*}`, `I_{\ell}`, `\rho_{\eta}`, `D^{+}_{t}`). Keine ungruppierten Sub-/Superskripte. Bei Tabellen keine ungeschützten senkrechten Striche als mathematische Betragszeichen innerhalb einer Zelle; `\lvert` und `\rvert` verwenden.
+- Referenz: [GitHub – Writing mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions).
 - Keine Formeln als bloßen Text oder Code formatieren. Zentrale Identitäten hervorheben, verwandte Gleichungen gruppieren, Erklärungen straffen und Definitionsbereiche erhalten.
 
 - GitHub-Formelsatz konservativ halten: `\operatorname` vermeiden, stattdessen `\mathrm` verwenden; keine optionalen Abstandsargumente wie `\\[6pt]` in Gleichungszeilen. Nach Änderungen Formeln auf problematische Makros und Escape-Sequenzen prüfen; Browserdarstellung nur als geprüft bezeichnen, wenn tatsächlich kontrolliert.

@@ -60,4 +60,4 @@ Eine initiale Börse und aktuelle API-Endpunkte werden hier absichtlich nicht fe
 
 ## 6. Chronologie als harte Invariante
 
-Für jede Prognose am Zeitpunkt $t_d$ gilt: alle Merkmale wurden spätestens zu $t_d$ beobachtet und waren zu diesem Zeitpunkt verfügbar. Outcome-Daten dürfen erst nach dem entsprechenden zukünftigen Horizont zusammengeführt werden. Rohdaten, Kandidaten, Features und Outcomes getrennt verwalten; die Auswahl der Kandidaten darf niemals auf Outcomes zugreifen.
+Für jede Prognose am Zeitpunkt $`t_{d}`$ gilt: alle Merkmale wurden spätestens zu $`t_{d}`$ beobachtet und waren zu diesem Zeitpunkt verfügbar. Outcome-Daten dürfen erst nach dem entsprechenden zukünftigen Horizont zusammengeführt werden. Rohdaten, Kandidaten, Features und Outcomes getrennt verwalten; die Auswahl der Kandidaten darf niemals auf Outcomes zugreifen.

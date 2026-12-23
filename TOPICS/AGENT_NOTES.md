@@ -31,6 +31,8 @@
 
 - 2026-12-23: Forschungsfundament für Dreieckskompression in `TOPICS/TRIANGLE_COMPRESSION/` angelegt. Formale Identitäten von offenen Markthypothesen getrennt; Pilotparameter sind nicht empirisch kalibriert. Noch keine Daten ausgewertet und keine Handelsleistung gemessen.
 
+- 2026-12-23: Renderproblem „Missing open brace for subscript“ in Dreieckskompression gemeldet. Sämtliche dortigen Formeln auf geschützte GitHub-Math-Delimiter und explizit geklammerte Indizes/Exponenten umgestellt; mathematische Inhalte unverändert. Formelsatz-Regel in AGENTS.md angepasst.
+
 ## Nächster Anschluss
 
 Nächster bevorzugter Schritt: Matrixdarstellung der verallgemeinerten Einheit in NUMBER_SYSTEMS.md ausarbeiten (Eigenwerte, Jordanform, Generatoren, Erhaltungsformen, Übergang zwischen elliptischem, parabolischem und hyperbolischem Typ). Weitere Wege: Quaternionen/Clifford, höhere Dualzahlen, projektive Geometrie, elliptische Kurven. Bei späteren Sitzungen diese Notizen und relevante Themen lesen. History knapp halten; Git bewahrt ältere Fassungen.

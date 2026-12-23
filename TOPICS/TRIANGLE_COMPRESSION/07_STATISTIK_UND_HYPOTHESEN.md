@@ -2,23 +2,23 @@
 
 ## 1. Lernziel
 
-Die Geometrie erzeugt eine Ereignismenge, nicht automatisch ein Prognosemodell. Für Ereignis $e$ sei $X_e$ der bis zur Entscheidung verfügbare Merkmalsvektor und $Y_e$ das später gemessene Ergebnis B aus [Ereignisse](06_EREIGNISSE_UND_UMGEBUNG.md). Für vollständig und eindeutig beobachtete Fälle:
+Die Geometrie erzeugt eine Ereignismenge, nicht automatisch ein Prognosemodell. Für Ereignis $`e`$ sei $`X_{e}`$ der bis zur Entscheidung verfügbare Merkmalsvektor und $`Y_{e}`$ das später gemessene Ergebnis B aus [Ereignisse](06_EREIGNISSE_UND_UMGEBUNG.md). Für vollständig und eindeutig beobachtete Fälle:
 
-$$
+```math
 P(Y=+\mid X)+P(Y=-\mid X)+P(Y=0\mid X)=1
-$$
+```
 
 Wir trennen
 
-$$
+```math
 P(B\mid X)=P(Y=+\mid X)+P(Y=-\mid X)
-$$
+```
 
-und, sofern $P(B\mid X)>0$,
+und, sofern $`P(B\mid X)>0`$,
 
-$$
+```math
 P(+\mid B,X)=\frac{P(Y=+\mid X)}{P(B\mid X)}
-$$
+```
 
 Ein Modell kann gute Bewegungsprognosen und zugleich keine Richtungsinformation liefern. Abstände beider Barrieren vom Erkennungspreis sind stets zu berücksichtigen. CENSORED/AMBIGUOUS sind keine NONE-Fälle.
 
@@ -32,8 +32,8 @@ Die Identitäten aus der Geometrie sind bewiesen im Modell; folgende Aussagen si
 |---|---|---|
 | H1 | Vor einem Kompressionsereignis treten bestimmte Regime häufiger auf. | Gleichartige vorab bestimmte Zeitpunkte ohne Ereignis; keine zusätzliche Information über Kompressionsbeginn. |
 | H2 | Kompressionsereignisse ändern die Häufigkeit substantieller Bewegung bei gleicher Volatilität und gleichen Barriereabständen. | Gematchte Kontrollfenster, parallele und expandierende Korridore. |
-| H3 | $r$ trägt Richtungsinformation über Trend und Barriereasymmetrie hinaus. | Vortrend-/Barriere-Modell ohne $r$ ist gleich gut. |
-| H4 | $q$ bzw. $\Gamma$ tragen Information über die Ausbruchslatenz bei. | Keine zusätzliche Latenzinformation nach Berücksichtigung von Dauer/Breite. |
+| H3 | $`r`$ trägt Richtungsinformation über Trend und Barriereasymmetrie hinaus. | Vortrend-/Barriere-Modell ohne $`r`$ ist gleich gut. |
+| H4 | $`q`$ bzw. $`\Gamma`$ tragen Information über die Ausbruchslatenz bei. | Keine zusätzliche Latenzinformation nach Berücksichtigung von Dauer/Breite. |
 | H5 | Abfolge, Lage und Häufigkeit normierter Randkontakte tragen Prognoseinformation. | Geometriemodell ohne innere Pfadmerkmale ist gleich gut. |
 | H6 | Druck- und Tiefenindikatoren verbessern Prognosen innerhalb einer Kompression. | Geometrie- und Volatilitätsmodell ohne Mikrostruktur. |
 | H7 | Zeitversetzte Signale oder kausale Faltungsmerkmale verbessern Vorhersagen. | Gleiches Modell ohne Lags/Kerne; einfache historische Glättung. |
@@ -41,7 +41,7 @@ Die Identitäten aus der Geometrie sind bewiesen im Modell; folgende Aussagen si
 
 Jede Hypothese bekommt vor ihrer Bestätigungsstudie eine konkrete Zielvariable, Vergleichsmodell, Richtung oder zweiseitigen Test, minimale relevante Effektgröße, Auswertungsmetrik, Datenperioden, Signifikanzniveau und Korrekturplan. Der Registertext allein ist noch keine vollständige Präregistrierung.
 
-Nicht jede geometrisch abhängige Größe wird als eigener Test behandelt. Zum Beispiel ist $\Gamma$ exakt der Kehrwert der geometrischen Restdauer und keine neue unabhängige Evidenz.
+Nicht jede geometrisch abhängige Größe wird als eigener Test behandelt. Zum Beispiel ist $`\Gamma`$ exakt der Kehrwert der geometrischen Restdauer und keine neue unabhängige Evidenz.
 
 ## 3. Nullmodelle und Baselines
 
@@ -51,29 +51,29 @@ Nicht jede geometrisch abhängige Größe wird als eigener Test behandelt. Zum B
 - Blockweise Resampling früherer Renditen (nicht Preisniveaus), um lokale Abhängigkeit/Volatilitätscluster teilweise zu erhalten. Modellannahmen und Blocklängen deklarieren.
 - Permutationsprüfung mit zeitlich sinnvollen Blöcken oder verschobenen Merkmalen innerhalb geeigneter Perioden, nur wenn Austauschbarkeit unter der betrachteten Nullhypothese plausibel ist.
 
-Random Walk bedeutet nicht allgemein $50/50$ für Barrieren mit ungleichen Distanzen oder endlichem Horizont. Eine 50-Prozent-Richtungsrate ist deshalb nicht universell die relevante Null. Auch ein Simulator ist kein vollständiges Modell des tatsächlichen Marktes.
+Random Walk bedeutet nicht allgemein $`50/50`$ für Barrieren mit ungleichen Distanzen oder endlichem Horizont. Eine 50-Prozent-Richtungsrate ist deshalb nicht universell die relevante Null. Auch ein Simulator ist kein vollständiges Modell des tatsächlichen Marktes.
 
 ## 4. Modellfamilien und Bewertung
 
 Schrittfolge: einfache Häufigkeitstabellen einschließlich Unsicherheitsintervallen; dann regularisierte multinomiale logistische Regression oder getrennte Ausbruchs-/Richtungsmodelle; komplexere nichtlineare Verfahren nur bei nachweisbarem Mehrwert. Keine Modellkomplexität um ihrer selbst willen.
 
-Für eine Gruppe von $n$ eindeutig vollständig beobachteten Ereignissen schätzen wir
+Für eine Gruppe von $`n`$ eindeutig vollständig beobachteten Ereignissen schätzen wir
 
-$$
-\hat p_j=\frac{n_j}{n},\qquad j\in\{+,-,0\}
-$$
+```math
+\hat p_{j}=\frac{n_{j}}{n},\qquad j\in\{+,-,0\}
+```
 
 Bei abhängigen Ereignissen sind naive binomiale Intervalle nicht ausreichend; verwende angemessene zeitblockbasierte Verfahren und melde die Clusterzahl. Kleine Zellen mit geringer Unterstützung nicht als präzise Wahrscheinlichkeiten ausgeben.
 
-Für Vorhersagen $\hat p_{e,j}$ messen wir
+Für Vorhersagen $`\hat p_{e,j}`$ messen wir
 
-$$
-\mathrm{Brier}=\frac1n\sum_e\sum_j(\hat p_{e,j}-\mathbf{1}_{Y_e=j})^2
-$$
+```math
+\mathrm{Brier}=\frac1n\sum_{e}\sum_{j}(\hat p_{e,j}-\mathbf{1}_{Y_{e}=j})^{2}
+```
 
-$$
-\mathrm{LogLoss}=-\frac1n\sum_e\ln\hat p_{e,Y_e}
-$$
+```math
+\mathrm{LogLoss}=-\frac1n\sum_{e}\ln\hat p_{e,Y_{e}}
+```
 
 Beide kleiner = besser. Log-Loss ist bei der falschen sicheren Nullwahrscheinlichkeit unendlich; eine numerische Untergrenze gehört zur vorab festgelegten Modellspezifikation und muss korrekt renormiert werden. Primär: Out-of-sample-Brier-Differenz zur stärksten vorab definierten Baseline; sekundär: Log-Loss, Kalibrierung pro Klasse, Diskriminierung (z. B. AUC je Klasse), Abdeckung, Latenzfehler und Effektgrößen. Eine bessere Accuracy allein genügt nicht.
 

@@ -32,13 +32,13 @@ P0 ist dokumentiert, aber noch nicht empirisch validiert. P1 bis P7 sind offen.
 
 ## 3. Synthetischer Generator als erste Implementierung
 
-Für lineare Hüllen wähle $A_0>0$, $k>0$, beliebiges $m$, Anfangsmittel $M_0$ und Zeitraster bis deutlich vor $T_*$. Erzeuge
+Für lineare Hüllen wähle $`A_{0}>0`$, $`k>0`$, beliebiges $`m`$, Anfangsmittel $`M_{0}`$ und Zeitraster bis deutlich vor $`T_{*}`$. Erzeuge
 
-$$
-p_i=M_0+mt_i+(A_0-kt_i)z_i
-$$
+```math
+p_{i}=M_{0}+mt_{i}+(A_{0}-kt_{i})z_{i}
+```
 
-mit folgenden Varianten für $z_i$: deterministisch alternierende Randkontakte, Sinus (mit bekanntem Frequenzparameter), zufällige bounded Pfade, kurze Überschreitungen, monotone Pfade, nur mittige Fluktuation. Preisquantisierung und OHLC-Aggregation (aus dichterer synthetischer Tickfolge) explizit dokumentieren. Ergänze unterschiedliche Scheinstrukturen aus nicht beschränktem Rauschen und nichtstationärer Volatilität. Seeds, Parameter und Erwartungsklassen in versionierter Testtabelle ablegen.
+mit folgenden Varianten für $`z_{i}`$: deterministisch alternierende Randkontakte, Sinus (mit bekanntem Frequenzparameter), zufällige bounded Pfade, kurze Überschreitungen, monotone Pfade, nur mittige Fluktuation. Preisquantisierung und OHLC-Aggregation (aus dichterer synthetischer Tickfolge) explizit dokumentieren. Ergänze unterschiedliche Scheinstrukturen aus nicht beschränktem Rauschen und nichtstationärer Volatilität. Seeds, Parameter und Erwartungsklassen in versionierter Testtabelle ablegen.
 
 Zukunftslabels bei synthetischen Szenarien können kontrolliert erzeugt werden. Der Detektor darf diese labels nicht sehen. Insbesondere identische Vergangenheit mit verschiedenen nachfolgenden Bewegungen zeigt, weshalb die Geometrie allein die Richtung nicht deterministisch festlegt.
 
@@ -62,7 +62,7 @@ Ergebnisse müssen auf die genaue Geometrie- und Konfigurationsversion zurückf�
 1. Welche zulässige Zeitauflösung maximiert die Informationsdichte ohne Mikrostrukturrauschen zu ignorieren?
 2. Welche Eigenschaft der Vorgeschichte führt zur Bildung eines Dreiecks statt eines parallelen Korridors?
 3. Wie unterscheidet sich die geometrische Spitze von der empirischen First-Passage-Verteilung?
-4. Ist die relative Rate $\Gamma$ nach Kontrolle der aktuellen Breite überhaupt ein zusätzlicher Prädiktor?
+4. Ist die relative Rate $`\Gamma`$ nach Kontrolle der aktuellen Breite überhaupt ein zusätzlicher Prädiktor?
 5. Ist die innere Preisbewegung eher zufällig, oszillatorisch oder zustandsabhängig?
 6. Besteht eine reale Auf-/Abwärtsasymmetrie bei gespiegelt vergleichbaren Korridoren?
 7. Sind Formmerkmale von Preisniveau, Beobachtungsfenster und Marktregime wirklich transportierbar?
